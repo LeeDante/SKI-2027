@@ -1261,15 +1261,15 @@
       "category": "行程｜仙台",
       "priority": "中",
       "title": "確認 1/24 猊鼻溪套裝行程與午餐",
-      "summary": "確認 2027/1/24 成團／出發集合時間、暖桌船、午餐是否包含及大雪取消條款；備案室內行程維持。",
-      "status": "待確認"
+      "summary": "比較 Klook、KKday 原團及兩人成團備案；先確認 1/24 三人座、成團、暖桌船、午餐和天候取消。沒有合適團就留室內備案。",
+      "status": "已有三個團候選｜指定日未核實"
     },
     {
       "category": "行程｜狐狸村",
       "priority": "中",
       "title": "確認 1/25 狐狸村＋採草莓含午餐一日團",
-      "summary": "優先查 KKday 商品574972 是否開放2027/1/25、2大1小名額與成團（至少15人）、宮壽司白石溫麵含餐、集合時間及取消條款；Klook半日團留備案。",
-      "status": "候選已選｜待2027開放"
+      "summary": "先查看同款主辦直售，再查 Klook 半日及其他採果團。1/25 指定日、三人座、當期草莓及最終價格未確認，不標已開賣或已訂。",
+      "status": "KKday 原商品頁售罄｜查直售或備案"
     },
     {
       "category": "住宿｜仙台",
@@ -1310,8 +1310,8 @@
       "category": "行程｜松島",
       "priority": "中",
       "title": "確認1/23雙方案芭蕉航線及市場營業",
-      "summary": "A早起市場海鮮丼、B晚起松島午餐；確認12:00鹽釜→松島船班、JR轉乘、冬季市場及餐廳營業。",
-      "status": "待確認／購票"
+      "summary": "首選 1/23 12:00 日本時間丸文松島汽船芭蕉航線：塩釜→松島單程，基本票兩大一小 ¥3,750。重查三人船位、停航公告與市場營業；停航就搭 JR。",
+      "status": "官網班表已查｜船位未確認"
     },
     {
       "category": "行程｜仙台",
@@ -1746,16 +1746,120 @@
   "miniDayTrips": [
     {
       "region": "仙台",
+      "platform": "丸文松島汽船",
+      "title": "1/23 首選｜塩釜→松島芭蕉航線",
+      "from": "Marine Gate 塩釜 12:00（日本時間）",
+      "duration": "約50分鐘",
+      "fit": "配合原本鹽釜到松島的單程移動。不是在松島上船、回到松島的環線。",
+      "dateStatus": "12/18 查核｜官網表列 12:00；當天船位未確認",
+      "url": "https://www.marubun-kisen.com/yuran/basho.php",
+      "priceLabel": "基本票大人 ¥1,500／小學生 ¥750",
+      "familyPrice": "2 大 1 小 ¥3,750（基本票）",
+      "priceNote": "依官方一般票價試算；非平台指定日報價。出發前查天候停航，有變就搭 JR。"
+    },
+    {
+      "region": "仙台",
       "platform": "Klook",
-      "title": "藏王狐狸村＋採草莓半日遊",
+      "title": "1/23 平台備選｜松島灣觀光體驗",
+      "from": "選「塩釜→松島」單程",
+      "duration": "約50分鐘",
+      "fit": "平台同頁也有松島來回及反向單程，不能買錯方向。",
+      "dateStatus": "12/18 查核｜有對應方案；1/23 12:00 庫存未確認",
+      "url": "https://www.klook.com/zh-TW/activity/116919-japan-s-three-scenic-views-matsushima-bay-sightseeing-experience/",
+      "priceLabel": "指定時段價格待確認",
+      "familyPrice": "待估",
+      "priceNote": "若無法選到指定方向與時段，改查船公司官網。"
+    },
+    {
+      "region": "仙台",
+      "platform": "KKday",
+      "title": "1/24 候選｜平泉中尊寺＋猊鼻溪＋藤原之鄉",
+      "from": "仙台出發",
+      "duration": "約10小時",
+      "fit": "含午餐；KKday 條款列最低 10 人、最晚於出發前 4 天回覆訂購結果。",
+      "dateStatus": "12/18 查核｜1/24 三人座及成團未確認",
+      "url": "https://www.kkday.com/zh-tw/product/576605",
+      "priceLabel": "指定日待報價",
+      "familyPrice": "待確認",
+      "priceNote": "與 Klook 版本比名額及取消規則，不把其中一個平台上架當成已成團。"
+    },
+    {
+      "region": "仙台",
+      "platform": "Klook",
+      "title": "1/24 候選｜中尊寺＋猊鼻溪＋藤原之鄉",
+      "from": "JR仙台站東口 07:50",
+      "duration": "至18:30",
+      "fit": "含午餐與門票；Klook 公開條款列最低 15 人。",
+      "dateStatus": "12/18 查核｜1/24 三人座及成團未確認",
+      "url": "https://www.klook.com/zh-TW/activity/202692-geibikei-gorge-chusonji-temple-full-day-world-heritage-tour/",
+      "priceLabel": "指定日待報價",
+      "familyPrice": "待確認",
+      "priceNote": "已移除舊的最早開賣日與未按本次日期確認的家庭估價。"
+    },
+    {
+      "region": "仙台",
+      "platform": "KKday",
+      "title": "1/24 備案｜猊鼻溪＋中尊寺兩人成團",
+      "from": "仙台出發",
+      "duration": "一日",
+      "fit": "商品列最低兩人成團；景點較少，不含藤原之鄉。請核對選定方案的午餐與接送範圍。",
+      "dateStatus": "12/18 查核｜商品頁可查；1/24 三人座未確認",
+      "url": "https://www.kkday.com/zh-tw/product/601532",
+      "priceLabel": "指定日待報價",
+      "familyPrice": "待確認",
+      "priceNote": ""
+    },
+    {
+      "region": "仙台",
+      "platform": "東北觀光推進機構",
+      "title": "1/24 猊鼻溪暖桌船｜自助備案",
+      "from": "猊鼻溪",
+      "duration": "遊船",
+      "fit": "官方區域觀光資訊將 12/1 至 2 月底列為暖桌船季；1/24 仍須查當天運航，雪天保留原室內案。",
+      "dateStatus": "12/18 查核｜冬季營運資訊已查；未訂",
+      "url": "https://www.tohokukanko.jp/attractions/detail_100120.html",
+      "priceLabel": "指定日待報價",
+      "familyPrice": "待確認",
+      "priceNote": ""
+    },
+    {
+      "region": "仙台",
+      "platform": "KKday",
+      "title": "1/25 原首選｜狐狸村＋紅白草莓＋白石溫麵",
+      "from": "仙台站 08:45（日本時間；商品常態）",
+      "duration": "約8小時",
+      "fit": "含白石溫麵午餐、竹駒神社及草莓體驗；商品列 15 人成團。",
+      "dateStatus": "12/18 查核｜頁面顯示售罄；未能確認 1/25 單日庫存",
+      "url": "https://www.kkday.com/zh-tw/product/574972",
+      "priceLabel": "未查到可訂報價",
+      "familyPrice": "未確認",
+      "priceNote": "同款可另查主辦方直售（tohokuchuratravel.rezio.shop，商品 9QOXPS）；不要假設兩個通路有獨立名額。"
+    },
+    {
+      "region": "仙台",
+      "platform": "Klook",
+      "title": "1/25 備案｜狐狸村＋採果半日遊",
       "from": "仙台出發",
       "duration": "半日",
-      "fit": "狐狸村＋約30分鐘草莓吃到飽；2026年1–2月已有實際旅客參加紀錄，與你的1月下旬季節高度吻合。",
-      "dateStatus": "商品存在｜2027日期未確認",
+      "fit": "商品及舊旅客紀錄仍可查；是否採草莓依當期方案。",
+      "dateStatus": "12/18 查核｜1/25 開班和三人座未確認",
       "url": "https://www.klook.com/zh-TW/activity/183472-zao-fox-village-fruit-picking-half-day-experience/",
-      "priceLabel": "2027/1/25 是否可訂待日曆確認",
+      "priceLabel": "指定日待報價",
       "familyPrice": "待估",
-      "priceNote": "商品頁目前仍存在；有2026年1–2月實際參團評價，但不能據此視為2027已開賣。"
+      "priceNote": "舊冬季評價只供了解體驗，不當作今年班次或庫存。"
+    },
+    {
+      "region": "仙台",
+      "platform": "KKday",
+      "title": "1/25 備案｜狐狸村＋當季採果一日遊",
+      "from": "仙台出發",
+      "duration": "約6小時",
+      "fit": "中文／英文；含狐狸村門票與當季採果，商品明列草莓採摘幾乎全年，但依當日生長狀況安排。",
+      "dateStatus": "12/18 查核｜1/25 三人座未確認",
+      "url": "https://www.kkday.com/zh-tw/product/183081",
+      "priceLabel": "指定日待報價",
+      "familyPrice": "待估",
+      "priceNote": "選定日期後再確認採果種類、是否成團、餐食和兒童價。"
     },
     {
       "region": "仙台",
@@ -1764,24 +1868,11 @@
       "from": "JR仙台站東口 13:00",
       "duration": "約4.5–5小時",
       "fit": "中文領隊；下午半日團，MIGAKI品牌草莓吃到飽，可保留上午安排仙台市區。",
-      "dateStatus": "商品存在｜2027日期未確認",
+      "dateStatus": "12/18 查核｜商品存在；指定日未確認",
       "url": "https://www.kkday.com/zh-tw/product/570442",
-      "priceLabel": "2027日期未確認",
+      "priceLabel": "指定日待報價",
       "familyPrice": "待估",
-      "priceNote": "商品頁目前仍存在；未確認2027/1月日曆前，不列為可訂。"
-    },
-    {
-      "region": "仙台",
-      "platform": "KKday",
-      "title": "藏王狐狸村＋採水果體驗一日遊",
-      "from": "仙台出發",
-      "duration": "約6小時",
-      "fit": "中文／英文；含狐狸村門票與當季採果，商品明列草莓採摘幾乎全年，但依當日生長狀況安排。",
-      "dateStatus": "商品存在｜2027日期未確認",
-      "url": "https://www.kkday.com/zh-tw/product/183081",
-      "priceLabel": "2027日期未確認",
-      "familyPrice": "待估",
-      "priceNote": "商品頁目前仍存在；最低15人成團。未確認2027日曆前不列為可訂。"
+      "priceNote": "不含狐狸村；若要優先體驗採草莓，可當獨立半日備案。"
     },
     {
       "region": "仙台",
@@ -1789,51 +1880,12 @@
       "title": "藏王狐狸村＋日本三景松島",
       "from": "仙台站出發",
       "duration": "一日",
-      "fit": "狐狸村＋松島一次完成；不含銀山與藏王樹冰，適合仙台住宿期間安排。",
-      "dateStatus": "商品存在｜2027日期未確認",
+      "fit": "狐狸村＋松島，與 1/23 松島原案重複；除非調整 1/23，不優先。",
+      "dateStatus": "12/18 查核｜商品存在；指定日未確認",
       "url": "https://www.kkday.com/zh-tw/product/20358-sendai-shared-ride-day-tour-zao-fox-village-matsushima-japan",
-      "priceLabel": "NT$3,308 起／人",
-      "familyPrice": "約 NT$9,924 起",
-      "priceNote": "已改為實際商品頁；最低15人成團。2027/1月日曆尚未確認。"
-    },
-    {
-      "region": "仙台",
-      "platform": "Klook",
-      "title": "中尊寺金色堂＋猊鼻溪遊船＋藤原之鄉",
-      "from": "JR仙台站東口 07:50",
-      "duration": "至18:30",
-      "fit": "中文／日文；含午餐與門票。商品正常販售，但平台公開頁目前尚未顯示 2027/1/23–1/25 可訂日。",
-      "dateStatus": "商品存在｜最早可訂至2026/09/14起",
-      "url": "https://www.klook.com/zh-TW/activity/202692-geibikei-gorge-chusonji-temple-full-day-world-heritage-tour/",
-      "priceLabel": "NT$3,452 起／人",
-      "familyPrice": "約 NT$10,356 起",
-      "priceNote": "Klook商品頁仍存在，頁面顯示最早可預訂日期2026/09/14；2027/1月是否有班次仍需日曆確認。"
-    },
-    {
-      "region": "仙台",
-      "platform": "KKday",
-      "title": "平泉文化巡禮｜中尊寺＋猊鼻溪＋藤原之鄉",
-      "from": "仙台出發",
-      "duration": "約10小時",
-      "fit": "中文／日文；與藏王、銀山不重複。商品仍正常販售，2027 冬季日期待平台開放。",
-      "dateStatus": "商品存在｜2027日期未確認",
-      "url": "https://www.kkday.com/zh-tw/product/576605",
-      "priceLabel": "約 NT$3,403 起／人",
-      "familyPrice": "約 NT$10,209 起",
-      "priceNote": "KKday商品頁仍存在；2027/1月實際出團日尚未確認。"
-    },
-    {
-      "region": "仙台",
-      "platform": "Klook",
-      "title": "松島灣觀光體驗",
-      "from": "宮城／松島",
-      "duration": "約50分鐘",
-      "fit": "短版松島行程，可與仙台市區或採買拼成一天；比整日團更有彈性。",
-      "dateStatus": "商品存在｜可選日期",
-      "url": "https://www.klook.com/zh-TW/activity/116919-japan-s-three-scenic-views-matsushima-bay-sightseeing-experience/",
-      "priceLabel": "價格待平台日期開放",
-      "familyPrice": "待估",
-      "priceNote": "已修正先前錯誤連結；Klook商品頁目前可進入選擇活動日期。"
+      "priceLabel": "指定日待報價",
+      "familyPrice": "待確認",
+      "priceNote": "平台同頁成團門檻寫法不一（12／15 人）；以選定方案條款為準。"
     },
     {
       "region": "山形／天童",
@@ -1841,12 +1893,12 @@
       "title": "最上川芭蕉航線遊船",
       "from": "自行前往最上川",
       "duration": "多時段可選",
-      "fit": "無導覽、可自行安排時段；適合住天童時做半日＋其他景點組合。",
-      "dateStatus": "商品存在｜日期需實選",
+      "fit": "2/2 已改走山形市區，這張只留作參考，與 1/23 松島芭蕉航線不同。",
+      "dateStatus": "已排除本次｜12/18 查核商品頁顯示售罄",
       "url": "https://www.kkday.com/zh-tw/product/101390-mogami-river-boat-sightseeing-cruise-yamagata",
-      "priceLabel": "價格待平台日期開放",
-      "familyPrice": "待估",
-      "priceNote": "KKday商品頁仍存在並提供多時段；2027/2月需進日曆實選後才算可訂。"
+      "priceLabel": "不列入本次預算",
+      "familyPrice": "不適用",
+      "priceNote": "不必重新追票。"
     }
   ],
   "foodGuide": [
