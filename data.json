@@ -4,7 +4,7 @@
     "subtitle": "2027 日本東北親子冬旅＋藏王滑雪",
     "dates": "2027-01-21 — 2027-02-06",
     "travelers": "2 大 1 小",
-    "lastUpdated": "2026-12-18",
+    "lastUpdated": "2026-12-20",
     "exchangeRate": "1 JPY = 0.22 TWD 試算",
     "timezone": "台灣時間"
   },
@@ -1296,7 +1296,7 @@
       "category": "滑雪",
       "priority": "中",
       "title": "決定台灣室內課程",
-      "summary": "比較短期課程，決定出國前是否先上 4 堂。",
+      "summary": "先詢問台中館可預約的初階單板體驗、親子能否同班及三人總價，再決定是否買套課。CitySki 現行團體價為單堂或 5／10 堂，不把舊四堂迷你營列入預算。",
       "status": "比較中"
     },
     {
@@ -1403,43 +1403,47 @@
       "country": "台灣",
       "provider": "CitySki 台中",
       "sport": "Snowboard",
-      "plan": "初階 4 堂",
-      "price": "NT$3,600",
-      "unit": "NT$900／堂",
-      "duration": "每堂約 1 小時",
-      "fit": "最符合目前「出國前短期先學」需求",
-      "note": "4 堂制，不必一次買到 8 堂；適合先建立基礎動作，再到藏王接雪場教練。",
+      "plan": "初階團體（2–5 人）｜單堂、5 堂或 10 堂",
+      "price": "NT$1,600／人起",
+      "unit": "單堂 NT$1,600｜5 堂 NT$6,800｜10 堂 NT$12,000（每人）",
+      "duration": "每堂 60 分鐘，含教練與裝備",
+      "fit": "出國前可先體驗單堂；能否三人同班、實際時段待確認。",
+      "note": "現行官網價目表未列四堂班，不沿用舊迷你營價格。私人班單堂 NT$3,800，1 對 2 不加價，不是三人價。先從官網「預約課程」進 LINE，或致電台中館 04-2312-1516 詢問參觀與上課。",
       "url": "https://www.cityski.com.tw/page-4/",
-      "checked": "2026-10-06"
+      "checked": "2026-12-20"
     },
     {
       "country": "台灣",
-      "provider": "iSKI",
+      "provider": "iSKI 台中",
       "sport": "Snowboard",
-      "plan": "初階 8 堂",
-      "price": "NT$15,900",
-      "unit": "約 NT$1,988／堂",
-      "duration": "每堂約 50 分鐘",
-      "fit": "完整基礎課程",
-      "note": "課程較完整，包含基本煞車、方向控制與落葉飄等。",
-      "url": "https://www.iski.com.tw/information/13",
-      "checked": "2026-10-06"
+      "plan": "初階單板｜成人 8 堂／兒童單堂體驗",
+      "price": "成人 NT$15,900｜兒童體驗 NT$1,750",
+      "unit": "成人為 8 堂會籍優惠價；兒童為單堂限時體驗價",
+      "duration": "每堂 50 分鐘",
+      "fit": "成人 8 堂為 15 歲以上；台中初階 1 級兒童體驗適用 7–14 歲。",
+      "note": "兒童體驗與成人會籍是不同方案。兒童後續套課價格、親子同班及出發前可預約時段未確認。下方連結為兒童體驗；成人會籍見來源列表。",
+      "url": "https://www.iski.com.tw/index.php?route=product%2Ftrail_product&trail_class_id=122",
+      "checked": "2026-12-20"
     },
     {
       "country": "台灣",
-      "provider": "SNOWIN",
+      "provider": "SNOWIN 台中旗艦店",
       "sport": "Snowboard / Ski",
-      "plan": "初階私人 1對1／8堂",
-      "price": "NT$19,350／人",
-      "unit": "約 NT$2,419／堂",
-      "duration": "依官方方案",
-      "fit": "希望較密集私人訓練",
-      "note": "另有初階團體 8 堂 NT$15,800／人；後續與日本教練一起比較。",
+      "plan": "初階 8 堂｜1 對 1 或 4 人團體",
+      "price": "私人 NT$19,350／人",
+      "unit": "4 人團體 NT$15,800／人（8 堂）",
+      "duration": "每堂時長以台中店確認為準",
+      "fit": "希望上私人課，或可湊滿 4 人的初階班。",
+      "note": "以上是室內課程官網牌價。台中店位於金典綠園道 6F；三人能否併班、門市實際報價與時段尚未確認。",
       "url": "https://snowin.com.tw/pages/indoor-lesson",
-      "checked": "2026-10-06"
+      "checked": "2026-12-20"
     }
   ],
   "recentChanges": [
+    {
+      "date": "2026/12/20",
+      "text": "更新三家台中室內滑雪學校價目與報名條件；替換 CitySki 舊四堂價格，區分 iSKI 成人及兒童方案。"
+    },
     {
       "date": "2026/11/16",
       "text": "東京住宿已確認預約：MIMARU 東京上野 NORTH 鐵路景色家庭公寓房 34㎡，2027/02/03–02/06 三晚，會員價 NT$38,357，1/26 23:59 日本時間前免費取消；付款及3成人登記待核對。"
@@ -1727,12 +1731,16 @@
   ],
   "sources": [
     {
-      "label": "CitySki 室內滑雪課程",
+      "label": "CitySki 現行課程價目",
       "url": "https://www.cityski.com.tw/page-4/"
     },
     {
-      "label": "iSKI 課程資訊",
-      "url": "https://www.iski.com.tw/information/13"
+      "label": "iSKI 成人單板八堂會籍",
+      "url": "https://www.iski.com.tw/index.php?board=1&program_id=161&route=product%2Fproduct"
+    },
+    {
+      "label": "iSKI 台中兒童單板體驗",
+      "url": "https://www.iski.com.tw/index.php?route=product%2Ftrail_product&trail_class_id=122"
     },
     {
       "label": "SNOWIN 室內課程",
