@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101d2d">
+<title>SKI-2027 · 導遊模式</title><link rel="stylesheet" href="guide.css?v=1">
+</head>
+<body>
+<header class="bar"><a class="back" href="index.html">‹ 旅遊總覽</a><span class="brand">SKI 2027 <b>導遊模式</b></span><span class="pilot">前三天試作</span></header>
+<main class="shell">
+<section class="hero"><div class="eyebrow">WALK THROUGH YOUR TRIP · 仙台篇</div><h1>先在腦中走一次。<br><span>到日本，就照著走。</span></h1><p>從起床、移動、用餐到回飯店，把一天拆成可以實際執行的下一步。這是行前預演，不是訂位或當日完成紀錄。</p><div class="legend"><span class="badge confirmed">✓ 已確認</span><span class="badge planned">● 已規劃</span><span class="badge pending">！待確認</span><span class="badge flexible">↪ 彈性備案</span></div></section>
+<nav class="daytabs" id="dayTabs" aria-label="選擇行程日期"></nav>
+<section id="dayHead" class="day-head"></section>
+<section class="workspace">
+<aside class="rail"><div class="rail-title">今日路線<span id="progress"></span></div><div id="steps" class="step-list"></div><div class="rail-tip">點選任何一站快速跳轉。完成預演不會變更 Trello 或實際訂位。</div></aside>
+<article id="detail" class="detail" aria-live="polite"></article>
+</section>
+<footer class="foot"><p id="sourceNote">時間為當地時間；1/21 出發為台灣時間，抵達為日本時間。交通與餐廳資料查核於 2026/12/29，旅行當日再核對。地圖提供定位／路線查詢，不是已核實的即時導航；照片連向來源網站。</p><a href="index.html">回 SKI-2027 原網站</a></footer>
+</main>
+<div class="controls"><div class="controls-inner"><button class="navbutton secondary" id="prev">← 上一站</button><span id="counter"></span><button class="navbutton primary" id="next">下一站 →</button></div></div>
+<script src="guide.js?v=1"></script>
+</body></html>
