@@ -2,12 +2,13 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101d2d">
-<title>SKI-2027 · 導遊模式</title><link rel="stylesheet" href="guide.css?v=5">
+<title>SKI-2027 · 導遊模式</title><link rel="stylesheet" href="guide.css?v=6">
 </head>
 <body>
-<header class="bar"><a class="back" href="index.html">‹ 旅遊總覽</a><span class="brand">SKI 2027 <b>導遊模式</b></span><div class="bar-actions"><button class="print-entry" id="openPrint" type="button">▤ 列印模式</button><span class="pilot">前三天試作</span></div></header>
+<header class="bar"><a class="back" href="index.html">‹ 旅遊總覽</a><span class="brand">SKI 2027 <b>導遊模式</b></span><div class="bar-actions"><button class="print-entry" id="openPrint" type="button">▤ 列印模式</button><span class="pilot">17 天完整版</span></div></header>
 <main class="shell">
-<section class="hero"><div class="eyebrow">WALK THROUGH YOUR TRIP · 仙台篇</div><h1>先在腦中走一次。<br><span>到日本，就照著走。</span></h1><p>從起床、移動、用餐到回飯店，把一天拆成可以實際執行的下一步。這是行前預演，不是訂位或當日完成紀錄。</p><div class="legend"><span class="badge confirmed">✓ 已確認</span><span class="badge planned">● 已規劃</span><span class="badge pending">！待確認</span><span class="badge flexible">↪ 彈性備案</span></div></section>
+<section class="hero"><div class="eyebrow">WALK THROUGH YOUR TRIP · 東北冬旅</div><h1>先在腦中走一次。<br><span>到日本，就照著走。</span></h1><p>從起床、移動、用餐到回飯店，把一天拆成可以實際執行的下一步。這是行前預演，不是訂位或當日完成紀錄。</p><div class="legend"><span class="badge confirmed">✓ 已確認</span><span class="badge planned">● 已規劃</span><span class="badge pending">！待確認</span><span class="badge flexible">↪ 彈性備案</span></div></section>
+<nav class="regiontabs" id="regionTabs" aria-label="選擇旅遊地區"></nav>
 <nav class="daytabs" id="dayTabs" aria-label="選擇行程日期"></nav>
 <section id="dayHead" class="day-head"></section>
 <section class="workspace">
@@ -20,10 +21,11 @@
 <section id="printPreview" class="print-preview" hidden aria-label="A4 紙本預覽">
   <div class="print-toolbar">
     <div><button type="button" id="closePrint" class="print-back">‹ 返回導遊模式</button><h2>紙本導遊手冊</h2><p>A4 直式・雙面長邊翻轉・100%（實際大小）。封面保留；每半天固定一組左右對頁。</p></div>
-    <div class="print-options"><label>列印範圍 <select id="printRange"><option value="all">前三天全部</option><option value="day">目前日期</option></select></label><label class="print-check"><input type="checkbox" id="printPhotos" checked> 附實景參考照片</label><button class="navbutton primary" id="printNow" type="button">列印／儲存 PDF</button></div>
+    <div class="print-options"><label>列印範圍 <select id="printRange"><option value="sendai">仙台 1/21–1/25（21 頁）</option><option value="zao">藏王 1/26–1/30（21 頁）</option><option value="tendo">天童 1/31–2/2（13 頁）</option><option value="tokyo">東京 2/3–2/6（17 頁）</option><option value="day">目前日期（5 頁）</option><option value="all">完整 17 天（69 頁）</option></select></label><label class="print-check"><input type="checkbox" id="printPhotos" checked> 附實景參考照片</label><button class="navbutton secondary" id="checkPrint" type="button">版面預檢</button><button class="navbutton primary" id="printNow" type="button">列印／儲存 PDF</button></div>
     <small id="printStatus" role="status">地圖完成載入後再列印，PDF 與紙本即可離線閱讀。</small>
   </div>
   <div id="printDocument" class="print-document"></div>
 </section>
-<script src="guide.js?v=5"></script>
+<script src="guide-extra.js?v=6"></script>
+<script src="guide.js?v=6"></script>
 </body></html>

@@ -75,21 +75,34 @@ days[2].A[3].photos=[oysterPic,bayPic];
 days[2].B[2].photos=[oysterPic,bayPic];
 returnStep.photos=[matsushimaStation];
 
+// Append the reviewed regional itineraries. The original three-day sample is unchanged.
+days[0].amCount=2;days[1].amCount=3;
+days.push(...GUIDE_EXTRA.days);
+const regions=[
+ {id:'sendai',label:'仙台',range:'1/21–1/25',start:0,end:5},
+ {id:'zao',label:'藏王',range:'1/26–1/30',start:5,end:10},
+ {id:'tendo',label:'天童',range:'1/31–2/2',start:10,end:13},
+ {id:'tokyo',label:'東京',range:'2/3–2/6',start:13,end:17}
+];
+const regionFor=i=>regions.find(r=>i>=r.start&&i<r.end)||regions[0];
 const enc=encodeURIComponent;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
-const creditText=p=>p.credit?` · 攝影：${esc(p.credit)}／<a href="${esc(p.license)}" target="_blank" rel="noopener noreferrer">${p.license.includes('by-sa/2.0')?'CC BY-SA 2.0':p.license.includes('by-sa/4.0')?'CC BY-SA 4.0':p.license.includes('by/4.0')?'CC BY 4.0':'CC0'}</a>`:'';
+const creditText=p=>{const credit=p.credit?(' · 攝影／來源：'+esc(p.credit)):'';if(!p.license)return credit;const lic=String(p.license),m=lic.match(/creativecommons\.org\/licenses\/([\w-]+)\/([0-9.]+)/);const label=m?'CC '+m[1].toUpperCase()+' '+m[2]:lic.includes('/publicdomain/zero/')?'CC0':lic.includes('/publicdomain/mark/')?'公有領域':/^https?:/.test(lic)?'授權說明':lic;return credit+'／'+(/^https?:/.test(lic)?'<a href="'+esc(lic)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':esc(label))};
 
 const state={day:0,index:0,branch:'A'};
 try{const q=new URLSearchParams(location.search);const saved=JSON.parse(localStorage.getItem('ski-guide-preview')||'{}');state.day=q.has('day')?Number(q.get('day'))-1:Number(saved.day)||0;state.branch=q.get('branch')==='B'||(!q.has('branch')&&saved.branch==='B')?'B':'A';state.index=q.has('step')?Number(q.get('step'))-1:Number(saved.index)||0}catch{}
-state.day=Math.max(0,Math.min(2,Number.isFinite(state.day)?Math.floor(state.day):0));
+state.day=Math.max(0,Math.min(days.length-1,Number.isFinite(state.day)?Math.floor(state.day):0));
 function currentSteps(){const d=days[state.day];return d.branch?d[state.branch]:d.steps}
 const statuses={confirmed:'✓ 已確認',planned:'● 已規劃',pending:'！待確認',flexible:'↪ 彈性備案'};
-function save(){try{localStorage.setItem('ski-guide-preview',JSON.stringify(state));const q=new URLSearchParams({day:state.day+1,step:state.index+1});if(state.day===2)q.set('branch',state.branch);history.replaceState(null,'','?'+q)}catch{}}
+function save(){try{localStorage.setItem('ski-guide-preview',JSON.stringify(state));const q=new URLSearchParams({day:state.day+1,step:state.index+1});if(days[state.day].branch)q.set('branch',state.branch);history.replaceState(null,'','?'+q)}catch{}}
 function go(day,index=0){state.day=day;state.index=index;render();document.querySelector('.daytabs').scrollIntoView({block:'start',behavior:'smooth'})}
 function chooseStep(index){state.index=index;render();if(matchMedia('(max-width:640px)').matches)$('#detail').scrollIntoView({block:'start',behavior:'smooth'})}
 function render(){const d=days[state.day],st=currentSteps();state.index=Math.max(0,Math.min(st.length-1,Number.isFinite(state.index)?Math.floor(state.index):0));const x=st[state.index];save();
-$('#dayTabs').innerHTML=days.map((v,i)=>`<button class="daytab" aria-selected="${i===state.day}" data-day="${i}"><strong>${esc(v.date)}</strong><small>${esc(v.short)}</small></button>`).join('');
+const activeRegion=regionFor(state.day);
+$('#regionTabs').innerHTML=regions.map(r=>`<button class="regiontab" aria-pressed="${r.id===activeRegion.id}" data-region="${r.start}"><strong>${esc(r.label)}</strong><small>${esc(r.range)}</small></button>`).join('');
+document.querySelectorAll('[data-region]').forEach(b=>b.onclick=()=>go(Number(b.dataset.region)));
+$('#dayTabs').innerHTML=days.slice(activeRegion.start,activeRegion.end).map((v,j)=>{const i=j+activeRegion.start;return `<button class="daytab" aria-selected="${i===state.day}" data-day="${i}"><strong>${esc(v.date)}</strong><small>${esc(v.short)}</small></button>`}).join('');
 document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>go(Number(b.dataset.day)));
 $('#dayHead').innerHTML=`<div><h2>${esc(d.title)}</h2><p>${esc(d.goal)}</p></div>${d.branch?`<div class="branch" aria-label="早晨路線"><button data-branch="A" aria-pressed="${state.branch==='A'}">A｜07:30 早起市場</button><button data-branch="B" aria-pressed="${state.branch==='B'}">B｜08:30 輕鬆神社</button></div>`:''}`;
 document.querySelectorAll('[data-branch]').forEach(b=>b.onclick=()=>{state.branch=b.dataset.branch;state.index=0;render()});
@@ -101,12 +114,12 @@ const dirUrl=x.map&&x.origin?'https://www.google.com/maps/dir/?api=1&origin='+en
 $('#detail').innerHTML=`<div class="detail-top"><span class="time">${esc(x.time)}</span><span class="badge ${x.status}">${statuses[x.status]}</span></div><h2>${esc(x.title)}</h2><div class="detail-grid"><div class="left"><div class="section"><div class="kicker">目前要到哪裡</div><h3>${esc(x.place)}</h3><p class="address">${esc(x.address)}</p></div><div class="section"><h3>照著做</h3><ol>${x.actions.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div><div class="fee"><b>費用</b><span>${esc(x.fee)}</span></div><div class="section tip"><h3>⚠ 注意事項</h3><p>${esc(x.tip)}</p></div><div class="section backup"><h3>↪ 如果不順利</h3><p>${esc(x.backup)}</p></div></div><div class="right"><section class="visual-panel location-panel"><div class="visual-title">📍 實際地圖</div><div class="maplinks">${mapUrl?`<a href="${mapUrl}" target="_blank" rel="noopener noreferrer">開啟地圖 ↗</a><button id="mapToggle">收起地圖</button>`: ''}${dirUrl?`<a href="${dirUrl}" target="_blank" rel="noopener noreferrer">查前往路線／距離 ↗</a>`: ''}</div><div id="mapSlot"></div><p class="visual-note">地圖載入不成功時，請點開啟地圖。核對地名、地址及入口，當日道路狀況以現場為準。</p></section><div class="visual-title">📷 現場照片／辨識參考</div><div class="photo-group">${x.photos.map(p=>`<figure class="photo"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(p.src)}" alt="${esc(p.caption)}"></a><div class="photo-fallback">照片暫時無法載入，請從下方來源查看。</div><figcaption>${esc(p.caption)}${creditText(p)} · <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">圖片來源↗</a></figcaption></figure>`).join('')}</div><div class="route"><div class="route-heading">動線示意 · 非比例尺地圖</div>${x.route.map((t,i)=>`${i?'<div class="route-arrow"></div>':''}<div class="route-node"><b>${i+1}</b><span>${esc(t)}</span></div>`).join('')}</div><div class="source-title">官方來源／現場查核</div><div class="official-links">${x.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}</div></div></div>`;
  document.querySelectorAll('.photo img').forEach(im=>{const fail=()=>im.closest('.photo').classList.add('failed');im.onerror=fail;if(im.complete&&!im.naturalWidth)fail()});
  const toggle=$('#mapToggle');if(toggle)toggle.onclick=()=>{if($('#mapSlot').children.length){$('#mapSlot').innerHTML='';toggle.textContent='在此顯示地圖'}else{$('#mapSlot').innerHTML=`<iframe title="${esc(x.place)} 地圖" class="mapframe" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=${enc(x.map)}&z=16&output=embed"></iframe>`;toggle.textContent='收起地圖'}};if(toggle)toggle.onclick();
- $('#counter').textContent=`DAY ${state.day+1} / 3 · 第 ${state.index+1} / ${st.length} 站`;
- $('#prev').disabled=state.day===0&&state.index===0;$('#next').disabled=state.day===2&&state.index===st.length-1;
- $('#next').textContent=state.index<st.length-1?'下一站 →':state.day<2?'下一天 →':'預演完成 ✓';
+ $('#counter').textContent=`DAY ${state.day+1} / ${days.length} · 第 ${state.index+1} / ${st.length} 站`;
+ $('#prev').disabled=state.day===0&&state.index===0;$('#next').disabled=state.day===days.length-1&&state.index===st.length-1;
+ $('#next').textContent=state.index<st.length-1?'下一站 →':state.day<days.length-1?'下一天 →':'預演完成 ✓';
 }
 $('#prev').onclick=()=>{if(state.index>0)chooseStep(state.index-1);else if(state.day>0){state.day--;go(state.day,currentSteps().length-1)}};
-$('#next').onclick=()=>{if(state.index<currentSteps().length-1)chooseStep(state.index+1);else if(state.day<2)go(state.day+1)};
+$('#next').onclick=()=>{if(state.index<currentSteps().length-1)chooseStep(state.index+1);else if(state.day<days.length-1)go(state.day+1)};
 
 // Paper backup: display all steps, not just the active one. Day 3 keeps both
 // morning routes and common afternoon steps without printing them twice.
@@ -137,6 +150,7 @@ const geoPoints={
  '松島海岸駅':[38.36837,141.05884,'松島海岸駅'],
  [serisouan]:[38.259602,140.879044,'せり草庵']
 };
+Object.assign(geoPoints,GUIDE_EXTRA.geoPoints);
 function tileXY(lat,lon,z){const n=256*2**z;return [(lon+180)/360*n,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n]}
 function paperGeoMap(x){
  const dest=geoPoints[x.map];if(!dest)return '';
@@ -145,7 +159,7 @@ function paperGeoMap(x){
  const pts=orig?[orig,dest]:[dest], W=448,H=300;
  // Pick a zoom from the separation, leaving room around both location markers.
  let z=17,pp;
- for(;z>=10;z--){pp=pts.map(p=>tileXY(p[0],p[1],z));if(Math.abs(pp[0][0]-pp.at(-1)[0])<=W*.73&&Math.abs(pp[0][1]-pp.at(-1)[1])<=H*.68)break}
+ for(;z>=4;z--){pp=pts.map(p=>tileXY(p[0],p[1],z));if(Math.abs(pp[0][0]-pp.at(-1)[0])<=W*.73&&Math.abs(pp[0][1]-pp.at(-1)[1])<=H*.68)break}
  const cx=(pp[0][0]+pp.at(-1)[0])/2,cy=(pp[0][1]+pp.at(-1)[1])/2,left=cx-W/2,top=cy-H/2,tiles=[];
  const isTaiwan=dest[0]<27;
  const base=isTaiwan?'https://tile.openstreetmap.org':'https://cyberjapandata.gsi.go.jp/xyz/std';
@@ -173,7 +187,7 @@ function paperSections(d){
 function paperHalves(d){
  const groups=paperSections(d);
  if(!d.branch){
-  const split=d===days[0]?2:3;
+  const split=d.amCount;
   return [[{heading:'',steps:d.steps.slice(0,split)}],[{heading:'',steps:d.steps.slice(split)}]];
  }
  return [[groups[0],groups[1],{heading:'A、B 共同路線｜遊船及午餐',steps:groups[2].steps.slice(0,2)}],[{heading:'共同路線｜五大堂 → 仙台',steps:groups[2].steps.slice(2)}]];
@@ -216,11 +230,12 @@ function makeSpread(d,half,groups,page,photos){
  return `<div class="paper-spread" data-spread="${esc(d.date)} ${half===0?'上午':'下午'}">${spreadPage(d,half,'left',page,text,n)}${spreadPage(d,half,'right',page+1,images,visuals.size)}</div>`;
 }
 function spreadCover(chosen,title){
- return `<section class="spread-page spread-cover" data-page="1" data-side="cover"><div class="cover-content"><span class="paper-label">SKI-2027　｜　紙本導遊手冊</span><h1>${esc(title)}</h1><p class="cover-lead">每半天一組完整開頁。<br>左頁走行程，右頁看地圖。</p><div class="cover-sample"><div><b>左頁</b><span>時間、步驟、費用、注意及備案</span></div><div><b>右頁</b><span>地圖、現場照片、交通及平面圖</span></div></div><h2>開頁目錄</h2><table class="cover-index"><thead><tr><th>日期</th><th>上午＋午餐</th><th>下午＋晚餐＋飯店</th></tr></thead><tbody>${chosen.map((d,i)=>`<tr><td>${esc(d.date)}　${esc(d.title)}</td><td>${2+i*4}–${3+i*4} 頁</td><td>${4+i*4}–${5+i*4} 頁</td></tr>`).join('')}</tbody></table><h2>列印設定</h2><p><b>A4 直式・雙面列印・長邊翻轉・100%（實際大小）</b>，保留本封面，從第 1 頁開始，關閉瀏覽器頁首／頁尾，不使用每張紙多頁。</p><p>整冊依左側裝訂；翻開第 2–3 頁就是第一天上午，第 4–5 頁是下午。不要漏印封面，以免左右頁顛倒。</p><p>地圖與現場照載入後即可列印成紙本或儲存 PDF。時間為當地時間；1/21 起飛為台灣時間、抵達為日本時間。✓ 已確認　● 已規劃　！待確認　↪ 彈性備案。</p><p>資料查核：2026/12/29。行前再核對班次、營業、預約與天候；紙本不含私人地址或預約編號。</p></div><footer class="spread-footer"><span>SKI-2027　・　行前預演版　｜　https://leedante.github.io/SKI-2027/guide.html</span><b>1</b></footer></section>`;
+ return `<section class="spread-page spread-cover ${chosen.length>7?'cover-full':''}" data-page="1" data-side="cover"><div class="cover-content"><span class="paper-label">SKI-2027　｜　紙本導遊手冊</span><h1>${esc(title)}</h1><p class="cover-lead">每半天一組完整開頁。<br>左頁走行程，右頁看地圖。</p><div class="cover-sample"><div><b>左頁</b><span>時間、步驟、費用、注意及備案</span></div><div><b>右頁</b><span>地圖、現場照片、交通及平面圖</span></div></div><h2>開頁目錄</h2><table class="cover-index"><thead><tr><th>日期</th><th>上午＋午餐</th><th>下午＋晚餐＋飯店</th></tr></thead><tbody>${chosen.map((d,i)=>`<tr><td>${esc(d.date)}　${esc(d.title)}</td><td>${2+i*4}–${3+i*4} 頁</td><td>${4+i*4}–${5+i*4} 頁</td></tr>`).join('')}</tbody></table><h2>列印設定</h2><p><b>A4 直式・雙面列印・長邊翻轉・100%（實際大小）</b>，保留本封面，從第 1 頁開始，關閉瀏覽器頁首／頁尾，不使用每張紙多頁。</p><p>整冊依左側裝訂；翻開第 2–3 頁就是第一天上午，第 4–5 頁是下午。不要漏印封面，以免左右頁顛倒。</p><p>地圖與現場照載入後即可列印成紙本或儲存 PDF。時間為當地時間；1/21 出發為台灣時間、抵達為日本時間；2/6 日本起飛、台灣抵達。✓ 已確認　● 已規劃　！待確認　↪ 彈性備案。</p><p>資料查核：2026/12/29。行前再核對班次、營業、預約與天候；紙本不含私人地址或預約編號。</p></div><footer class="spread-footer"><span>SKI-2027　・　行前預演版　｜　https://leedante.github.io/SKI-2027/guide.html</span><b>1</b></footer></section>`;
 }
 function drawPrint(range=$('#printRange').value,photos=$('#printPhotos').checked){
- const chosen=range==='day'?[days[state.day]]:days;
- const title=range==='day'?chosen[0].date+' '+chosen[0].title:'1/21–1/23 仙台篇';
+ const selectedRegion=regions.find(r=>r.id===range);
+ const chosen=range==='day'?[days[state.day]]:selectedRegion?days.slice(selectedRegion.start,selectedRegion.end):days;
+ const title=range==='day'?chosen[0].date+' '+chosen[0].title:selectedRegion?selectedRegion.range+' '+selectedRegion.label+'篇':'1/21–2/6 完整 17 天';
  $('#printDocument').classList.toggle('paper-no-photo',!photos);
  $('#printDocument').innerHTML=spreadCover(chosen,title)+chosen.map((d,i)=>paperHalves(d).map((g,h)=>makeSpread(d,h,g,2+i*4+h*2,photos)).join('')).join('');
  const imgs=[...$('#printDocument').querySelectorAll('img')];
@@ -241,26 +256,31 @@ function fitPrintPages(){
 
 function openPrint(){
  printMode=true;document.body.classList.add('print-mode');$('#printPreview').hidden=false;$('#openPrint').setAttribute('aria-expanded','true');
- $('#printRange').value='all';drawPrint();window.scrollTo(0,0);
+ $('#printRange').value=regionFor(state.day).id;drawPrint();window.scrollTo(0,0);
 }
 function closePrint(){
  printMode=false;document.body.classList.remove('print-mode');$('#printPreview').hidden=true;$('#openPrint').setAttribute('aria-expanded','false');window.scrollTo(0,0);
 }
 $('#openPrint').onclick=openPrint;$('#closePrint').onclick=closePrint;
 $('#printRange').onchange=()=>drawPrint();$('#printPhotos').onchange=()=>drawPrint();
-$('#printNow').onclick=async()=>{
- const btn=$('#printNow');btn.disabled=true;$('#printStatus').textContent='正在確認所有地圖及照片已載入⋯';
+async function checkPrint(shouldPrint=false){
+ const btn=$('#printNow'),check=$('#checkPrint');btn.disabled=true;check.disabled=true;$('#printRange').disabled=true;$('#printPhotos').disabled=true;
+ $('#printStatus').textContent='正在確認所有地圖、照片與 A4 版面⋯';
  const images=[...$('#printDocument').querySelectorAll('img')];
- await Promise.all(images.map(im=>im.complete?Promise.resolve():new Promise(resolve=>{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true});setTimeout(resolve,12000)})));
+ await Promise.all(images.map(im=>im.complete?Promise.resolve():new Promise(resolve=>{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true});setTimeout(resolve,25000)})));
+ if(document.fonts?.ready)await document.fonts.ready;
  const missing=images.filter(im=>!im.complete||!im.naturalWidth);
  const overflow=fitPrintPages();
- btn.disabled=false;
+ const count=$('#printDocument').querySelectorAll('.spread-page').length;
+ btn.disabled=false;check.disabled=false;$('#printRange').disabled=false;$('#printPhotos').disabled=false;
  if(overflow.length){$('#printStatus').textContent='第 '+overflow.join('、')+' 頁超出版面；暫不開啟列印，以免打亂左右頁。';return;}
  if(missing.length){
-  $('#printStatus').textContent='有 '+missing.length+' 張地圖圖塊或照片尚未載入。請確認網路並重新開啟列印模式再試，避免紙本缺圖。';
-  if(!window.confirm('部分圖像尚未載入，紙本可能缺少地圖或照片。仍要列印嗎？'))return;
- }else{$('#printStatus').textContent='地圖與圖片已載入，可離線閱讀列印成品。'}
- window.print();
-};
+  $('#printStatus').textContent='A4 版面 '+count+' 頁通過；有 '+missing.length+' 張地圖圖塊或照片尚未載入。請確認網路並重新開啟列印模式再試，避免紙本缺圖。';
+  if(!shouldPrint||!window.confirm('部分圖像尚未載入，紙本可能缺少地圖或照片。仍要列印嗎？'))return;
+ }else{$('#printStatus').textContent='A4 版面 '+count+' 頁全數通過，地圖與圖片已載入；可離線閱讀列印成品。'}
+ if(shouldPrint)window.print();
+}
+$('#checkPrint').onclick=()=>checkPrint(false);
+$('#printNow').onclick=()=>checkPrint(true);
 window.addEventListener('beforeprint',()=>{if(!printMode)drawPrint('day',true);fitPrintPages()});
 render();
