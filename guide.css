@@ -33,3 +33,8 @@ body.print-mode .shell,body.print-mode .controls{display:none}
  .paper-step *, .paper-route{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  a{color:#344f63!important;text-decoration:none!important}
 }
+
+/* Every waypoint pairs a real map and a reference photo with source credit. */
+.visual-panel{background:#f6fafb;border:1px solid #d5e6eb;border-radius:13px;padding:12px;min-width:0}.visual-title{font-size:.83rem;font-weight:800;color:#214e63;margin-bottom:6px}.location-panel .maplinks{margin-bottom:8px}.location-panel .mapframe{height:200px;display:block}.visual-note{font-size:.72rem;color:var(--muted);line-height:1.5;margin:7px 0 0}.photo-group{display:grid;gap:8px;min-width:0}.photo-group .photo img{max-height:245px}.photo-group .photo figcaption a{white-space:nowrap}
+@media(max-width:900px){.right{grid-template-columns:minmax(0,1fr)}.location-panel .mapframe{height:230px}.photo-group{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+@media(max-width:640px){.right{grid-template-columns:1fr}.photo-group{grid-template-columns:1fr}.location-panel .mapframe{height:220px}}
