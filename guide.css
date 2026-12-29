@@ -38,3 +38,15 @@ body.print-mode .shell,body.print-mode .controls{display:none}
 .visual-panel{background:#f6fafb;border:1px solid #d5e6eb;border-radius:13px;padding:12px;min-width:0}.visual-title{font-size:.83rem;font-weight:800;color:#214e63;margin-bottom:6px}.location-panel .maplinks{margin-bottom:8px}.location-panel .mapframe{height:200px;display:block}.visual-note{font-size:.72rem;color:var(--muted);line-height:1.5;margin:7px 0 0}.photo-group{display:grid;gap:8px;min-width:0}.photo-group .photo img{max-height:245px}.photo-group .photo figcaption a{white-space:nowrap}
 @media(max-width:900px){.right{grid-template-columns:minmax(0,1fr)}.location-panel .mapframe{height:230px}.photo-group{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
 @media(max-width:640px){.right{grid-template-columns:1fr}.photo-group{grid-template-columns:1fr}.location-panel .mapframe{height:220px}}
+
+/* Geographic maps are ordinary image tiles with a marker overlay; they print as
+   concrete map images, independent of Google Maps links or iframe behavior. */
+.paper-geographic{margin:0 0 6px;break-inside:avoid}
+.paper-map-image{position:relative;width:100%;aspect-ratio:448/300;overflow:hidden;border:1px solid #b9c8cc;background:#edf0f0;border-radius:4px;isolation:isolate}
+.paper-map-image .paper-tile{position:absolute;max-width:none!important;max-height:none!important;display:block;padding:0;margin:0;border:none;border-radius:0;object-fit:fill}
+.paper-pin{position:absolute;transform:translate(-50%,-50%);font-weight:850;font-size:8.5pt;line-height:1;color:white;background:#176382;border:1.5px solid white;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;box-shadow:0 1px 3px #243a4b}
+.paper-pin.destination{background:#b42829}.paper-north,.paper-scale{position:absolute;z-index:2;font-weight:800;line-height:1.2;background:#fffffff0;color:#17212a;border:1px solid #243a4b;font-size:7pt;padding:1px 3px}.paper-north{right:4px;top:4px}.paper-scale{left:4px;bottom:4px;min-width:24px;text-align:center;white-space:nowrap;border-width:0 1px 2px}
+.paper-geographic figcaption{font-size:7.5pt;line-height:1.38;margin-top:3px;color:#334958}.paper-geographic.map-failed figcaption::after{content:" ⚠ 地圖有未載入圖塊，請重新載入後再列印。";color:#a52324;font-weight:700}
+.paper-geographic a{color:inherit}.paper-step-grid,.paper-no-photo .paper-step-grid{grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr)}
+@media(max-width:640px){.paper-step-grid,.paper-no-photo .paper-step-grid{grid-template-columns:1fr}}
+@media print{.paper-step-grid,.paper-no-photo .paper-step-grid{grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr)!important}.paper-map-image,.paper-pin,.paper-scale,.paper-north{print-color-adjust:exact;-webkit-print-color-adjust:exact}.paper-photo img{max-height:29mm}.paper-local-map img{max-height:43mm}.paper-geographic{break-inside:avoid}}
