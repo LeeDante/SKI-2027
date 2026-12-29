@@ -167,21 +167,78 @@ function paperSections(d){
  const commonLunch={...d.A[3],actions:['A 早起版：市場已吃早午餐，松島補小吃或依飽足決定。','B 輕鬆版：在松島吃牛舌定食、牡蠣料理或小吃。',...d.A[3].actions.slice(1)]};
  return [{heading:'A｜07:30 早起市場（與 B 二選一）',steps:d.A.slice(0,2)},{heading:'B｜08:30 輕鬆神社（與 A 二選一）',steps:d.B.slice(0,1)},{heading:'共同路線｜12:00 遊船 → 松島 → 仙台',steps:[d.A[2],commonLunch,...d.A.slice(4)]}];
 }
-function paperStep(x,photos){
+// Each half-day owns exactly two physical pages: even-numbered left for
+// instructions and odd-numbered right for the matching geographic visuals.
+// A one-page cover is retained for every print range to preserve duplex parity.
+function paperHalves(d){
+ const groups=paperSections(d);
+ if(!d.branch){
+  const split=d===days[0]?2:3;
+  return [[{heading:'',steps:d.steps.slice(0,split)}],[{heading:'',steps:d.steps.slice(split)}]];
+ }
+ return [[groups[0],groups[1],{heading:'A、B 共同路線｜遊船及午餐',steps:groups[2].steps.slice(0,2)}],[{heading:'共同路線｜五大堂 → 仙台',steps:groups[2].steps.slice(2)}]];
+}
+function spreadText(x,n){
+ return `<article class="spread-text-step">
+ <header><span class="stop-number">${String(n).padStart(2,'0')}</span><h3><span class="paper-time">${esc(x.time)}</span> ${esc(x.title)}</h3><span class="paper-status">${statuses[x.status]}</span></header>
+ <p class="spread-place"><b>${esc(x.place)}</b>　${esc(x.address)}</p>
+ <ol>${x.actions.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+ <p class="spread-route"><b>動線｜</b>${x.route.map(esc).join(' → ')}</p>
+ <p class="spread-note"><b>費用｜</b>${esc(x.fee)}</p><p class="spread-note"><b>注意｜</b>${esc(x.tip)}</p><p class="spread-note"><b>備案｜</b>${esc(x.backup)}</p>
+ </article>`;
+}
+function spreadPhoto(p,kind=''){
+ return `<figure class="spread-photo ${kind}"><img src="${esc(p.src)}" referrerpolicy="no-referrer" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)}${creditText(p)} · <a href="${esc(p.url)}">來源</a></figcaption></figure>`;
+}
+function spreadVisual(x,ns,photos){
+ const officialMap=x.photos.find(y=>/官方.*(?:樓層圖|境內導覽圖)/.test(y.caption));
+ const extra=x.map===station&&x.origin===airport?{src:'https://www.sendai-airport.co.jp/assets/figure-route.png',caption:'仙台空港官方近郊鐵道路線圖',url:airportUrl}:null;
  const p=photos?x.photos.find(y=>!/官方.*(?:樓層圖|境內導覽圖)/.test(y.caption)):null;
- const localMap=x.photos.find(y=>/官方.*(?:樓層圖|境內導覽圖)/.test(y.caption));
- const extraMap=x.map===station&&x.origin===airport?{src:'https://www.sendai-airport.co.jp/assets/figure-route.png',caption:'仙台空港官方近郊鐵道路線圖',url:airportUrl}:null;
- return `<article class="paper-step"><header class="paper-step-head"><h3><span class="paper-time">${esc(x.time)}</span> ${esc(x.title)}</h3><span class="paper-status">${statuses[x.status]}</span></header><div class="paper-step-grid"><div><p class="paper-place"><strong>${esc(x.place)}</strong><span class="paper-address">${esc(x.address)}</span></p><ol>${x.actions.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="paper-note"><b>費用｜</b>${esc(x.fee)}</p><p class="paper-note"><b>注意｜</b>${esc(x.tip)}</p><p class="paper-note"><b>備案｜</b>${esc(x.backup)}</p></div><div>${paperGeoMap(x)}<div class="paper-route"><b>動線示意</b>${x.route.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${p?`<figure class="paper-photo"><img src="${esc(p.src)}" referrerpolicy="no-referrer" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)}${creditText(p)} · <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">來源</a></figcaption></figure>`:''}${extraMap?`<figure class="paper-photo paper-local-map"><img src="${esc(extraMap.src)}" alt="${esc(extraMap.caption)}"><figcaption>${esc(extraMap.caption)} · <a href="${esc(extraMap.url)}">來源</a></figcaption></figure>`:''}${localMap?`<figure class="paper-photo paper-local-map"><img src="${esc(localMap.src)}" referrerpolicy="no-referrer" alt="${esc(localMap.caption)}"><figcaption>${esc(localMap.caption)} · <a href="${esc(localMap.url)}" target="_blank" rel="noopener noreferrer">來源</a></figcaption></figure>`:''}<p class="paper-links">${x.map?`<a href="https://www.google.com/maps/search/?api=1&query=${enc(x.map)}" target="_blank" rel="noopener noreferrer">地圖</a> · `:''}${x.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join(' · ')}</p></div></div></article>`;
+ return `<article class="spread-visual-step">
+ <header><span class="stop-number">${ns.map(n=>String(n).padStart(2,'0')).join(' / ')}</span><h3>${esc(x.place)}</h3></header>
+ <div class="spread-evidence">${paperGeoMap(x)}<div class="spread-photo-list">${p?spreadPhoto(p):''}${officialMap?spreadPhoto(officialMap,'spread-official-map'):''}${extra?spreadPhoto(extra,'spread-official-map'):''}${!p&&!officialMap&&!extra?'<p>目的地照片已選擇不列印；地圖與地名仍保留。</p>':''}</div></div>
+ </article>`;
+}
+function spreadPage(d,half,side,page,body,count){
+ const heading=half===0?'上午＋午餐':'下午＋晚餐＋飯店';
+ return `<section class="spread-page ${side==='left'?'spread-left':'spread-right'} ${count>=5?'spread-dense':''} visuals-${count}" data-page="${page}" data-half="${esc(d.date)} ${heading}" data-side="${side}">
+ <header class="spread-header"><div><span class="paper-label">SKI 2027　｜　${esc(d.date)}　｜　${half===0?'上午篇':'下午篇'}</span><h2>${esc(heading)}</h2></div><span class="spread-side">${side==='left'?'左頁・照著走':'右頁・地圖與實景'}</span></header>
+ <div class="spread-body">${body}</div>
+ <footer class="spread-footer"><span>${esc(d.title)}　｜　${half===0?'上午開頁':'下午開頁'}・${side==='left'?'文字':'圖像'}　${side==='right'?'｜ S 出發點 · D 目的地（地址參考）':''}</span><b>${page}</b></footer>
+ </section>`;
+}
+function makeSpread(d,half,groups,page,photos){
+ let n=0,visuals=new Map();
+ const text=groups.map(g=>`${g.heading?`<h3 class="spread-branch">${esc(g.heading)}</h3>`:''}${g.steps.map(x=>{
+  n++;const key=x.map||x.place;const v=visuals.get(key);if(v)v.ns.push(n);else visuals.set(key,{x,ns:[n]});return spreadText(x,n)
+ }).join('')}`).join('');
+ const images=[...visuals.values()].map(v=>spreadVisual(v.x,v.ns,photos)).join('');
+ return `<div class="paper-spread" data-spread="${esc(d.date)} ${half===0?'上午':'下午'}">${spreadPage(d,half,'left',page,text,n)}${spreadPage(d,half,'right',page+1,images,visuals.size)}</div>`;
+}
+function spreadCover(chosen,title){
+ return `<section class="spread-page spread-cover" data-page="1" data-side="cover"><div class="cover-content"><span class="paper-label">SKI-2027　｜　紙本導遊手冊</span><h1>${esc(title)}</h1><p class="cover-lead">每半天一組完整開頁。<br>左頁走行程，右頁看地圖。</p><div class="cover-sample"><div><b>左頁</b><span>時間、步驟、費用、注意及備案</span></div><div><b>右頁</b><span>地圖、現場照片、交通及平面圖</span></div></div><h2>開頁目錄</h2><table class="cover-index"><thead><tr><th>日期</th><th>上午＋午餐</th><th>下午＋晚餐＋飯店</th></tr></thead><tbody>${chosen.map((d,i)=>`<tr><td>${esc(d.date)}　${esc(d.title)}</td><td>${2+i*4}–${3+i*4} 頁</td><td>${4+i*4}–${5+i*4} 頁</td></tr>`).join('')}</tbody></table><h2>列印設定</h2><p><b>A4 直式・雙面列印・長邊翻轉・100%（實際大小）</b>，保留本封面，從第 1 頁開始，關閉瀏覽器頁首／頁尾，不使用每張紙多頁。</p><p>整冊依左側裝訂；翻開第 2–3 頁就是第一天上午，第 4–5 頁是下午。不要漏印封面，以免左右頁顛倒。</p><p>地圖與現場照載入後即可列印成紙本或儲存 PDF。時間為當地時間；1/21 起飛為台灣時間、抵達為日本時間。✓ 已確認　● 已規劃　！待確認　↪ 彈性備案。</p><p>資料查核：2026/12/29。行前再核對班次、營業、預約與天候；紙本不含私人地址或預約編號。</p></div><footer class="spread-footer"><span>SKI-2027　・　行前預演版　｜　https://leedante.github.io/SKI-2027/guide.html</span><b>1</b></footer></section>`;
 }
 function drawPrint(range=$('#printRange').value,photos=$('#printPhotos').checked){
  const chosen=range==='day'?[days[state.day]]:days;
  const title=range==='day'?chosen[0].date+' '+chosen[0].title:'1/21–1/23 仙台篇';
  $('#printDocument').classList.toggle('paper-no-photo',!photos);
- $('#printDocument').innerHTML=`<header class="paper-intro"><span class="paper-label">SKI-2027 · 紙本導遊手冊</span><h1>${esc(title)}</h1><p>行前預演版｜所有時間皆以當地時間為準；1/21出發為台灣、抵達為日本時間。✓ 已確認、● 已規劃、！待確認、↪ 彈性備案。待確認不等於已預約。</p><p>資料 2026/12/29 查核，出發前再核對班次、營業及座位。紙本不含私人地址、訂房編號或證件。</p></header>${chosen.map((d,i)=>`<section class="paper-day"><h2>${esc(d.date)}｜${esc(d.title)}</h2><p>${esc(d.goal)}</p>${paperSections(d).map(g=>`${g.heading?`<h3 class="paper-branch">${esc(g.heading)}</h3>`:''}${g.steps.map(x=>paperStep(x,photos)).join('')}`).join('')}</section>`).join('')}<footer class="paper-foot">旅行網頁：https://leedante.github.io/SKI-2027/guide.html · 地圖已直接印入文件；紙本可依北向、比例尺、日文地名、地址及動線使用。行程確認與正式預約以原行程／Trello 為準。</footer>`;
+ $('#printDocument').innerHTML=spreadCover(chosen,title)+chosen.map((d,i)=>paperHalves(d).map((g,h)=>makeSpread(d,h,g,2+i*4+h*2,photos)).join('')).join('');
  const imgs=[...$('#printDocument').querySelectorAll('img')];
- imgs.forEach(im=>{const fail=()=>{if(im.classList.contains('paper-tile')){im.closest('.paper-geographic').classList.add('map-failed')}else{im.style.display='none';im.parentElement.querySelector('figcaption')?.append('（圖片未載入，請看動線文字）')}};if(im.complete&&!im.naturalWidth)fail();else im.addEventListener('error',fail,{once:true})});
- $('#printStatus').textContent='已展開 '+chosen.length+' 天；地圖永遠保留，可取消實景照節省墨水。請等地圖載入完成後按列印／儲存 PDF。';
+ imgs.forEach(im=>{const fail=()=>{if(im.classList.contains('paper-tile')){im.closest('.paper-geographic').classList.add('map-failed')}else{im.style.display='none';im.parentElement.querySelector('figcaption')?.append('（圖片未載入）')}};if(im.complete&&!im.naturalWidth)fail();else im.addEventListener('error',fail,{once:true})});
+ $('#printStatus').textContent='封面 1 頁＋'+chosen.length+' 天 × 4 頁＝'+(1+chosen.length*4)+' 頁。上午及下午各一組左右對頁；地圖即使取消照片仍保留。';
 }
+// Measure the actual A4 content rectangle, even on a phone viewport.
+// Tighten only the pages that need it; never silently clip or spill a spread.
+function fitPrintPages(){
+ const body=document.body,pages=[...$('#printDocument').querySelectorAll('.spread-page')]; 
+ if(!pages.length)return [];
+ body.classList.add('measure-spread');
+ const over=p=>p.querySelector('.spread-footer').getBoundingClientRect().bottom>p.getBoundingClientRect().bottom+1;
+ for(const p of pages){p.classList.remove('fit-tight','fit-extra');if(over(p))p.classList.add('fit-tight');if(over(p))p.classList.add('fit-extra')}
+ const overflow=pages.filter(over).map(p=>p.dataset.page);
+ body.classList.remove('measure-spread');return overflow;
+}
+
 function openPrint(){
  printMode=true;document.body.classList.add('print-mode');$('#printPreview').hidden=false;$('#openPrint').setAttribute('aria-expanded','true');
  $('#printRange').value='all';drawPrint();window.scrollTo(0,0);
@@ -196,12 +253,14 @@ $('#printNow').onclick=async()=>{
  const images=[...$('#printDocument').querySelectorAll('img')];
  await Promise.all(images.map(im=>im.complete?Promise.resolve():new Promise(resolve=>{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true});setTimeout(resolve,12000)})));
  const missing=images.filter(im=>!im.complete||!im.naturalWidth);
+ const overflow=fitPrintPages();
  btn.disabled=false;
+ if(overflow.length){$('#printStatus').textContent='第 '+overflow.join('、')+' 頁超出版面；暫不開啟列印，以免打亂左右頁。';return;}
  if(missing.length){
   $('#printStatus').textContent='有 '+missing.length+' 張地圖圖塊或照片尚未載入。請確認網路並重新開啟列印模式再試，避免紙本缺圖。';
   if(!window.confirm('部分圖像尚未載入，紙本可能缺少地圖或照片。仍要列印嗎？'))return;
  }else{$('#printStatus').textContent='地圖與圖片已載入，可離線閱讀列印成品。'}
  window.print();
 };
-window.addEventListener('beforeprint',()=>{if(!printMode)drawPrint('day',true)});
+window.addEventListener('beforeprint',()=>{if(!printMode)drawPrint('day',true);fitPrintPages()});
 render();
