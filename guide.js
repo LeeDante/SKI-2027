@@ -73,4 +73,37 @@ $('#detail').innerHTML=`<div class="detail-top"><span class="time">${esc(x.time)
 }
 $('#prev').onclick=()=>{if(state.index>0)chooseStep(state.index-1);else if(state.day>0){state.day--;go(state.day,currentSteps().length-1)}};
 $('#next').onclick=()=>{if(state.index<currentSteps().length-1)chooseStep(state.index+1);else if(state.day<2)go(state.day+1)};
+
+// Paper backup: display all steps, not just the active one. Day 3 keeps both
+// morning routes and common afternoon steps without printing them twice.
+let printMode=false;
+function paperSections(d){
+ if(!d.branch)return [{heading:'',steps:d.steps}];
+ const commonLunch={...d.A[3],actions:['A 早起版：市場已吃早午餐，松島補小吃或依飽足決定。','B 輕鬆版：在松島吃牛舌定食、牡蠣料理或小吃。',...d.A[3].actions.slice(1)]};
+ return [{heading:'A｜07:30 早起市場（與 B 二選一）',steps:d.A.slice(0,2)},{heading:'B｜08:30 輕鬆神社（與 A 二選一）',steps:d.B.slice(0,1)},{heading:'共同路線｜12:00 遊船 → 松島 → 仙台',steps:[d.A[2],commonLunch,...d.A.slice(4)]}];
+}
+function paperStep(x,photos){
+ const p=photos?x.photos[0]:null;
+ return `<article class="paper-step"><header class="paper-step-head"><h3><span class="paper-time">${esc(x.time)}</span> ${esc(x.title)}</h3><span class="paper-status">${statuses[x.status]}</span></header><div class="paper-step-grid"><div><p class="paper-place"><strong>${esc(x.place)}</strong><span class="paper-address">${esc(x.address)}</span></p><ol>${x.actions.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="paper-note"><b>費用｜</b>${esc(x.fee)}</p><p class="paper-note"><b>注意｜</b>${esc(x.tip)}</p><p class="paper-note"><b>備案｜</b>${esc(x.backup)}</p></div><div><div class="paper-route"><b>動線示意</b>${x.route.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${p?`<figure class="paper-photo"><img src="${esc(p.src)}" referrerpolicy="no-referrer" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)} · <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">來源</a></figcaption></figure>`:''}<p class="paper-links">${x.map?`<a href="https://www.google.com/maps/search/?api=1&query=${enc(x.map)}" target="_blank" rel="noopener noreferrer">地圖</a> · `:''}${x.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join(' · ')}</p></div></div></article>`;
+}
+function drawPrint(range=$('#printRange').value,photos=$('#printPhotos').checked){
+ const chosen=range==='day'?[days[state.day]]:days;
+ const title=range==='day'?chosen[0].date+' '+chosen[0].title:'1/21–1/23 仙台篇';
+ $('#printDocument').classList.toggle('paper-no-photo',!photos);
+ $('#printDocument').innerHTML=`<header class="paper-intro"><span class="paper-label">SKI-2027 · 紙本導遊手冊</span><h1>${esc(title)}</h1><p>行前預演版｜所有時間皆以當地時間為準；1/21出發為台灣、抵達為日本時間。✓ 已確認、● 已規劃、！待確認、↪ 彈性備案。待確認不等於已預約。</p><p>資料 2026/12/29 查核，出發前再核對班次、營業及座位。紙本不含私人地址、訂房編號或證件。</p></header>${chosen.map((d,i)=>`<section class="paper-day"><h2>${esc(d.date)}｜${esc(d.title)}</h2><p>${esc(d.goal)}</p>${paperSections(d).map(g=>`${g.heading?`<h3 class="paper-branch">${esc(g.heading)}</h3>`:''}${g.steps.map(x=>paperStep(x,photos)).join('')}`).join('')}</section>`).join('')}<footer class="paper-foot">旅行網頁：https://leedante.github.io/SKI-2027/guide.html · PDF內的地圖及官方來源可點開，紙本依日文地名、地址及動線使用。行程確認與正式預約以原行程／Trello 為準。</footer>`;
+ const imgs=[...$('#printDocument').querySelectorAll('img')];
+ imgs.forEach(im=>{const fail=()=>{im.style.display='none';im.parentElement.querySelector('figcaption').append('（照片未載入，請看動線文字）')};if(im.complete&&!im.naturalWidth)fail();else im.addEventListener('error',fail,{once:true})});
+ $('#printStatus').textContent='已展開 '+chosen.length+' 天；每站最多一張參考照片；可取消照片以節省紙張與墨水。PDF 保留可點選地圖。';
+}
+function openPrint(){
+ printMode=true;document.body.classList.add('print-mode');$('#printPreview').hidden=false;$('#openPrint').setAttribute('aria-expanded','true');
+ $('#printRange').value='all';drawPrint();window.scrollTo(0,0);
+}
+function closePrint(){
+ printMode=false;document.body.classList.remove('print-mode');$('#printPreview').hidden=true;$('#openPrint').setAttribute('aria-expanded','false');window.scrollTo(0,0);
+}
+$('#openPrint').onclick=openPrint;$('#closePrint').onclick=closePrint;
+$('#printRange').onchange=()=>drawPrint();$('#printPhotos').onchange=()=>drawPrint();
+$('#printNow').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{if(!printMode)drawPrint('day',true)});
 render();
