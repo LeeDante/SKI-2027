@@ -62,7 +62,7 @@ const oysterPic=pic('https://www.matsushima-kanko.com/uploads/shun/2013110111430
 const bayPic=pic('https://www.matsushima-kanko.com/images/miryoku_03.jpg','松島灣觀光協會景觀照片（區域參考）','https://www.matsushima-kanko.com/');
 days[0].steps[0].photos=[tpeHall];
 days[0].steps[1].photos=[sendaiAirportPic];
-days[0].steps[3].photos=[sendaiGatePic,sendaiStation];
+days[0].steps[3].photos=[pic('https://rimage.gnst.jp/livejapan.com/public/article/detail/a/30/00/a3000273/img/en/a3000273_parts_64d22dad44a0a.jpg?20230808205451=&q=80','① 仙台空港站售票機實景｜辨認きっぷうりば','https://livejapan.com/en/in-tohoku/in-pref-miyagi/in-sendai_matsushima/article-a3000273/','','LIVE JAPAN'),pic('https://www.senat.co.jp/wp-content/uploads/2015/03/6825e256f46ce44b85a27d4118c25a911.png','① 官方售票機操作介面（示意，票價以現場為準）','https://www.senat.co.jp/question/qa02','','仙台空港鉄道'),pic('https://www.senat.co.jp/wp-content/uploads/2015/03/1d6130980f6d6b4f1c1053fefd8e1c5c1.png','① 官方售票機付款操作參考','https://www.senat.co.jp/question/qa02','','仙台空港鉄道'),pic('https://www.subvertise.org/wp-content/uploads/2022/12/PA120093.jpg','③ 仙台站2F往3F｜みどりの窓口、新幹線方向牌（實拍）','https://www.subvertise.org/midorimadoguti/','','駅と観光と言葉の情報'),pic('https://www.jreast.co.jp/estation/stations/img/floormap/0913_3f-4f.png','③ JR官方仙台站3F–4F樓層圖｜尋找みどりの窓口及電梯','https://www.jreast.co.jp/estation/stations/913.html','','JR東日本'),pic('https://www.subvertise.org/wp-content/uploads/2022/12/PA120081.jpg','③ 仙台站3F綠色窗口實景｜認入口 ENTRANCE','https://www.subvertise.org/midorimadoguti/','','駅と観光と言葉の情報'),sendaiGatePic,sendaiStation];
 days[0].steps[4].photos.push(sendaiStation);
 days[1].steps[2].photos=[spalPic]; // destination/area reference, not a selected restaurant
 days[1].steps[3].photos=[spalPic];
