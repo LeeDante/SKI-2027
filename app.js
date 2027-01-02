@@ -126,6 +126,10 @@ function renderItineraryDetail(i){
  const x=DATA.itinerary[i],s=x.schedule||{},detail=$('#itineraryDetail');
  detail.className='panel itinerary-detail region-'+regionClass(x.region);
  detail.innerHTML='<div class="detail-top"><div><div class="detail-region">'+x.region+'</div><div class="detail-date">'+x.date+'</div></div><span class="status detail-status">'+x.status+'</span></div><h3 class="detail-title">'+x.title+'</h3><p class="detail-summary">'+x.summary+'</p><div class="day-schedule">'+slotNames.map(([k,label])=>'<div class="day-schedule-row"><strong>'+label+'</strong><span>'+(s[k]||'待安排')+itineraryTodoHint(x,k)+'</span></div>').join('')+'</div><details><summary>交通與備案詳細備註</summary><ul class="detail-list">'+x.details.map(v=>'<li>'+v+'</li>').join('')+'</ul></details>';
+ if(x.mealHighlights?.length){
+   const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+   detail.innerHTML+=x.mealHighlights.map(m=>'<section class="panel" style="margin-top:14px;padding:14px"><h4>'+e(m.title)+'</h4><p>'+e(m.intro)+'</p><p>'+e(m.menu)+'</p><p>'+e(m.method)+'</p><a class="source-link" href="'+e(m.url)+'" target="_blank" rel="noopener">官方圖片菜單 ↗</a><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px">'+(m.photos||[]).map(p=>'<figure style="margin:0"><img loading="lazy" src="'+e(p.src)+'" alt="'+e(p.caption)+'" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px"><figcaption style="font-size:12px">'+e(p.caption)+'</figcaption></figure>').join('')+'</div></section>').join('');
+ }
 }
 
 function initRegionJumps(){
@@ -186,12 +190,12 @@ function renderMiniTrips(){
 
 function renderFoodGuide(){
   const root=$('#foodGroups'); if(!root || !DATA.foodGuide) return;
-  const labels={lunch:'午餐',dinner:'晚餐',snack:'小吃'};
+  const labels={breakfast:'早餐',lunch:'午餐',dinner:'晚餐',snack:'小吃'};
   $('#foodRules').innerHTML=(DATA.foodGuideRules||[]).map(x=>'<span class="food-rule">'+x+'</span>').join('');
   root.innerHTML=DATA.foodGuide.map(area=>`
     <section class="food-region">
       <div class="food-region-head"><h3>${area.region}</h3></div>
-      <div class="food-meal-grid">${Object.entries(labels).map(([key,label])=>{
+      <div class="food-meal-grid">${Object.entries(labels).filter(([key])=>key!=='breakfast'||area.meals.breakfast?.length).map(([key,label])=>{
         const items=[...(area.meals[key]||[])].sort((a,b)=>(a.date?0:1)-(b.date?0:1)||String(a.date||'').localeCompare(String(b.date||'')));
         return `<div class="food-meal-column"><div class="food-meal-head"><strong>${label}</strong><span>${items.length}</span></div>
           <div class="food-card-list">${items.length?items.map(x=>`
