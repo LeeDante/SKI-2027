@@ -686,14 +686,15 @@
       "summary": "自然醒、自由購物一整天；可熟悉仙台站動線，紙票改以天童站優先領取。",
       "details": [
         "1/23 購物優先，原鹽竈及松島自行遊案保留備查，不重複安排船票。",
-        "早餐自理，MUSUBI 13F 06:30–10:00、09:30最後入場，可加購三人¥5,300。",
+        "DaTe Cafe O'rder（ダテカフェ オーダー）是用宮城米、當地食材的日式咖啡餐廳。JR仙台站2F，中央改札外、みやげ処2号店旁。週六7:15開門；建議自然醒後約09:00到店，早餐不用預約。 はらこめし茶漬け（鮭魚＋鮭魚卵）¥1,400；漁師風漬けマグロのだし茶漬け（醃漬鮪魚）¥1,200；紀州梅ととろろ昆布のだし茶漬け（梅子昆布）¥1,100；牛タン入り仙台ラー油のだし茶漬け（牛舌辣油）¥1,100；宮城風芋煮セット（1–2飯糰配芋煮湯），官網圖文價格有出入，料理頁標示¥880起，以店頭為準。 到店先排櫃檯點餐／付款，說內用（店内で、3人です。），用手機官方圖片菜單指著說「これを一つお願いします」（這個一份）；店員安排座位。現場可刷Visa、Mastercard、JCB、交通IC卡。食記2026轉載原2023造訪，07:30有排隊、曾等約十多分鐘點餐，實際以當日為準。 若客滿不久候，HONOKA COFFEE（JR仙台站1F）或飯店13F MUSUBI自助早餐（09:30最後入場，三人¥5,300）備案。",
         "若1/3買到2/3天童→上野紙本票，先保留未取票以維持免費網路取消彈性，1/31抵天童站等飯店接駁時優先領取（2/1–2備案）。仙台站3F JR EAST Travel Service Center（08:30–19:00）或指定席售票機仍可提前取票作備案；售票機可用QR Code、取票碼或實體付款卡，人工櫃檯用取票碼或卡。依訂單可取票地點為準。2/3上車在天童站。",
         "上午一番町、自由午餐；下午S-PAL、PARCO／PARCO2。若有餘力可選ずんだ茶寮、仙台朝市或定禪寺通＋媒體中心，不是必到。",
-        "晚餐せり草庵候選，18:00尚未訂位，備案田なか屋。"
+        "晚餐せり草庵候選，18:00尚未訂位，備案田なか屋。",
+        "若1/21未辦孩子Suica，早餐後可到JR仙台站3F綠色窗口補辦（帶孩子護照、現金）；新幹線紙票仍以1/31天童領取優先，仙台只作提前取票備案。"
       ],
       "status": "購物已規劃・晚餐待預約",
       "schedule": {
-        "breakfast": "自然醒／自理；MUSUBI可加購",
+        "breakfast": "自然醒約09:00｜DaTe Cafe O'rder（仙台站2F）茶泡飯／飯糰芋煮湯，暫定、現場點餐",
         "morning": "早餐後自由購物、一番町；可順路熟悉仙台站（紙票取票備案，非必做）",
         "lunch": "自由午餐",
         "afternoon": "S-PAL／PARCO，彈性小行程",
@@ -703,8 +704,50 @@
       "slotStates": {
         "dinner": {
           "status": "pending"
+        },
+        "breakfast": {
+          "status": "planned"
         }
-      }
+      },
+      "mealHighlights": [
+        {
+          "title": "早餐｜DaTe Cafe O'rder",
+          "intro": "DaTe Cafe O'rder（ダテカフェ オーダー）是用宮城米、當地食材的日式咖啡餐廳。JR仙台站2F，中央改札外、みやげ処2号店旁。週六7:15開門；建議自然醒後約09:00到店，早餐不用預約。",
+          "menu": "はらこめし茶漬け（鮭魚＋鮭魚卵）¥1,400；漁師風漬けマグロのだし茶漬け（醃漬鮪魚）¥1,200；紀州梅ととろろ昆布のだし茶漬け（梅子昆布）¥1,100；牛タン入り仙台ラー油のだし茶漬け（牛舌辣油）¥1,100；宮城風芋煮セット（1–2飯糰配芋煮湯），官網圖文價格有出入，料理頁標示¥880起，以店頭為準。",
+          "method": "到店先排櫃檯點餐／付款，說內用（店内で、3人です。），用手機官方圖片菜單指著說「これを一つお願いします」（這個一份）；店員安排座位。現場可刷Visa、Mastercard、JCB、交通IC卡。食記2026轉載原2023造訪，07:30有排隊、曾等約十多分鐘點餐，實際以當日為準。",
+          "url": "https://order-sendai.owst.jp/foods",
+          "photos": [
+            {
+              "src": "https://cdn.r-corona.jp/prd.rb.r-corona.jp/assets/site_files/2dxsr187/2850934/d5j2_h600.jpg",
+              "caption": "DaTe Cafe 官方店面"
+            },
+            {
+              "src": "https://cdn.r-corona.jp/prd.rb.r-corona.jp/assets/site_files/2dxsr187/2850936/fk3f_h600.jpg",
+              "caption": "櫃檯飯糰與點餐區"
+            },
+            {
+              "src": "https://cdn.r-corona.jp/prd.rb.r-corona.jp/assets/site_files/2dxsr187/49140634/1t9h_w780h780.jpg",
+              "caption": "鮭魚卵茶泡飯｜はらこめし茶漬け ¥1,400"
+            },
+            {
+              "src": "https://cdn.r-corona.jp/prd.rb.r-corona.jp/assets/site_files/2dxsr187/49140636/sit2_w780h780.jpg",
+              "caption": "醃漬鮪魚茶泡飯｜漁師風漬けマグロのだし茶漬け ¥1,200"
+            },
+            {
+              "src": "https://cdn.r-corona.jp/prd.rb.r-corona.jp/assets/site_files/2dxsr187/49140640/nmu4_w780h780.jpg",
+              "caption": "梅子昆布茶泡飯｜紀州梅ととろろ昆布のだし茶漬け ¥1,100"
+            },
+            {
+              "src": "https://cdn.r-corona.jp/prd.rb.r-corona.jp/assets/site_files/2dxsr187/49140638/7mqy_w780h780.jpg",
+              "caption": "辣油牛舌茶泡飯｜牛タン入り仙台ラー油のだし茶漬け ¥1,100"
+            },
+            {
+              "src": "https://cdn.r-corona.jp/prd.rb.r-corona.jp/assets/site_files/2dxsr187/9341562/smdj_w780h780.jpg",
+              "caption": "宮城風芋煮套餐（飯糰配熱湯）｜價格依店頭"
+            }
+          ]
+        }
+      ]
     },
     {
       "date": "01/24",
@@ -1547,6 +1590,10 @@
   "recentChanges": [
     {
       "date": "2027/01/02",
+      "text": "1/23早餐暫定DaTe Cafe O'rder，補店面、茶泡飯／芋煮飯糰圖片、日文菜名、櫃檯先點餐付款與備案。"
+    },
+    {
+      "date": "2027/01/02",
       "text": "1/22 18:00 牛舌閣名掛丁店三位已預約（TableCheck完成頁與確認信）；晚餐直接從仙台站東口走至西口名掛丁2F，24h內取消¥4,000/人、遲到15分可能取消。"
     },
     {
@@ -2241,7 +2288,7 @@
             "date": "01/22",
             "order": 1,
             "bookingType": "reservation",
-            "bookingStatus": "confirmed",
+            "bookingStatus": "booked",
             "reservation": "已確認｜24小時內取消¥4,000/人，三人¥12,000",
             "menu": "官方圖文菜單",
             "family": "親子適合",
@@ -2255,7 +2302,7 @@
             "note": "1/21 19:00，三位含1兒童，只訂座位；系統費¥880已付（餐費另付）。中央1-8-29 BPRスクエア仙台名掛丁1F。飯店步行估5–7分，預留10分。可刷卡。",
             "recommendedDish": "炭烤牛舌定食",
             "bookingType": "reservation",
-            "bookingStatus": "confirmed",
+            "bookingStatus": "booked",
             "reservation": "已預約｜系統費¥880已付",
             "menu": "官方店家菜單",
             "family": "適合",
@@ -2345,6 +2392,22 @@
             "recommendedDish": "毛豆奶昔（ずんだシェイク）、毛豆麻糬",
             "bookingType": "walkin",
             "bookingStatus": "walkin"
+          }
+        ],
+        "breakfast": [
+          {
+            "name": "DaTe Cafe O'rder（ダテカフェ オーダー）",
+            "category": "1/23 日式早餐・暫定",
+            "date": "01/23",
+            "price": "茶泡飯¥1,100～1,400；芋煮套餐¥880起（依現場）",
+            "note": "DaTe Cafe O'rder（ダテカフェ オーダー）是用宮城米、當地食材的日式咖啡餐廳。JR仙台站2F，中央改札外、みやげ処2号店旁。週六7:15開門；建議自然醒後約09:00到店，早餐不用預約。 到店先排櫃檯點餐／付款，說內用（店内で、3人です。），用手機官方圖片菜單指著說「これを一つお願いします」（這個一份）；店員安排座位。現場可刷Visa、Mastercard、JCB、交通IC卡。食記2026轉載原2023造訪，07:30有排隊、曾等約十多分鐘點餐，實際以當日為準。",
+            "recommendedDish": "鮭魚卵茶泡飯、醃漬鮪魚茶泡飯、飯糰＋芋煮湯",
+            "bookingType": "walkin",
+            "bookingStatus": "walkin",
+            "reservation": "早餐現場點餐、未訂",
+            "menu": "官網照片菜單",
+            "family": "親子適合（18席，候位可能）",
+            "url": "https://order-sendai.owst.jp/foods"
           }
         ]
       }
