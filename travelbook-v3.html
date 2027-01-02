@@ -37,6 +37,27 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}.mast{position:absol
 @media(max-width:780px){.intro{display:block}.chapter-palette{justify-content:flex-start;margin-top:10px}.chapter-palette span{font-size:11px;padding:4px 8px}}
 @media print{.chapter-ribbon{print-color-adjust:exact}.page[data-chapter]::before{display:block}}
 
+
+/* Accent colours: chapter green provides the system, while illustrated objects keep their own personality. */
+.page[data-chapter="sendai"]{--pop-fox:#b76a38;--pop-shell:#b98325;--pop-sea:#397e9e;--pop-paper:#fbefc4;--pop-tape:#e6bd78;--pop-ice:#6facc3}
+.page[data-chapter="sendai"] .foxnote{background:var(--pop-paper);border-color:#d1ad62;color:#805025}
+.page[data-chapter="sendai"] .foxnote:after{background:var(--pop-paper)}
+.page[data-chapter="sendai"] .foxnote svg{color:var(--pop-fox)}
+.page[data-chapter="sendai"] .foxnote small{color:#8a653b}
+.page[data-chapter="sendai"] .accent-fox{color:var(--pop-fox)}
+.page[data-chapter="sendai"] .accent-shell{color:var(--pop-shell);filter:drop-shadow(1px 2px 0 #e6c17b5e)}
+.page[data-chapter="sendai"] .accent-sea{color:var(--pop-sea)}
+.page[data-chapter="sendai"] .accent-ice{color:var(--pop-ice)}
+.page[data-chapter="sendai"] .scenic{border-color:var(--pop-sea);background:#e5f3f6;color:#2c5e73}
+.page[data-chapter="sendai"] .scenic b{color:#2c7190}
+.page[data-chapter="sendai"] .lead-photo.taped:before,.page[data-chapter="sendai"] .food2.taped:before,.page[data-chapter="sendai"] .dinnerphoto.taped:before{background:repeating-linear-gradient(45deg,#d7ae63b3 0 3px,#f1d698c2 3px 6px)}
+.page[data-chapter="sendai"] .sea-photo.taped:before{background:repeating-linear-gradient(45deg,#8ab8cbcc 0 3px,#cfe6ebcc 3px 6px)}
+.page[data-chapter="sendai"] .snack2.taped:before{background:repeating-linear-gradient(45deg,#d3a3b6b3 0 3px,#f1d9dfc2 3px 6px)}
+.page[data-chapter="sendai"] .notebook .q{background:#f0e4b4;color:#855c22}
+.page[data-chapter="sendai"] .dinnercopy .recommend{background:#f6e7ba;color:#886327}
+.page[data-chapter="sendai"] .right .snack-msg1,.page[data-chapter="sendai"] .snack-msg1{color:#92613c}
+.page[data-chapter="sendai"] .snackheading .optional{color:#96703a}
+
 </style></head><body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="pine" viewBox="0 0 90 110"><path fill="#629581" fill-opacity=".12" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M47 5 30 36l8-2-20 26 15-3-24 29 35-7v21h6V79l31 5-23-27 12 1-21-27 9 3z"/><path class="doodle" d="M47 6v90m0-68-10 9m10 6 13 10M47 57 30 66m18-2 16 10"/></symbol>
@@ -53,14 +74,14 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}.mast{position:absol
 <div class="frame"><article class="page left" data-chapter="sendai" aria-label="1月22日 上午與午餐">
 <div class="chapter-ribbon top" aria-hidden="true"></div><div class="chapter-ribbon bottom" aria-hidden="true"></div><div class="mast" data-region="sendai"><div class="series"><i>01</i><span>仙台　森林與海</span><span class="en">SENDAI CHAPTER</span></div><span>DAY 02　·　01.22 FRI</span></div>
 <div class="heading"><div class="label">仙台出發　/　雪地探險</div><h1>雪國狐狸，<span class="accent">今天見面！</span></h1><p>穿越白雪森林，遇見冬天的小居民。</p><svg class="inkline" viewBox="0 0 700 9" preserveAspectRatio="none" aria-hidden="true"><path d="M5 7Q120 1 245 6T475 3Q570 1 695 7" stroke="#43877b" stroke-width="2" fill="none"/></svg></div>
-<svg class="sketch" style="left:610px;top:151px;width:95px;height:104px;transform:rotate(8deg);z-index:1" aria-hidden="true"><use href="#pine"/></svg><svg class="sketch" style="left:686px;top:163px;width:46px;height:46px" aria-hidden="true"><use href="#snow"/></svg>
+<svg class="sketch" style="left:610px;top:151px;width:95px;height:104px;transform:rotate(8deg);z-index:1" aria-hidden="true"><use href="#pine"/></svg><svg class="sketch accent-ice" style="left:686px;top:163px;width:46px;height:46px" aria-hidden="true"><use href="#snow"/></svg>
 <figure class="photo lead-photo taped"><a href="https://zao-fox-village.com/archives/6287" target="_blank" rel="noopener"><img src="https://zao-fox-village.com/wp-content/uploads/2025/12/ZsuWKaZh-1024x768.jpg" alt="藏王狐狸村冬季實景，兩隻狐狸踏在雪地中"></a><figcaption>藏王狐狸村　·　雪地裡的蓬鬆尾巴</figcaption></figure>
 <div class="labelpaper forest-tag">01 / 藏王狐狸村</div>
-<svg class="sketch" style="left:664px;top:270px;width:31px;height:32px;transform:rotate(17deg)" aria-hidden="true"><use href="#paw"/></svg><svg class="sketch" style="left:705px;top:310px;width:31px;height:32px;transform:rotate(-21deg)" aria-hidden="true"><use href="#paw"/></svg>
+<svg class="sketch accent-fox" style="left:664px;top:270px;width:31px;height:32px;transform:rotate(17deg)" aria-hidden="true"><use href="#paw"/></svg><svg class="sketch accent-fox" style="left:705px;top:310px;width:31px;height:32px;transform:rotate(-21deg)" aria-hidden="true"><use href="#paw"/></svg>
 <div class="labelpaper foxnote"><svg width="91" height="55" viewBox="0 0 170 125" aria-hidden="true"><use href="#fox"/></svg><br>找到幾種毛色？<small>只用眼睛觀察喔！</small></div>
 <section class="section story"><div><h2>狐狸也換上<span class="brush">冬季大衣</span></h2><p class="body">冬天的狐狸披著厚厚的冬毛，尾巴像一把柔軟的掃帚。這裡可以近距離觀察牠們穿越雪地、窩著睡覺，和一般隔著玻璃看動物很不一樣。</p></div><aside class="notebook"><span class="q">小小探險家任務</span><p>找找看紅褐色、銀灰色的狐狸！牠們是放養的動物，不追、不摸，手套與零食也先收好。</p></aside></section>
 <div class="theme-wash" aria-hidden="true"></div><section class="section lunch"><span class="pill">02 / 松島自由午餐</span><h2>松島牡蠣，<span class="brush">冬日必吃的海味</span></h2><p class="body">當季牡蠣飽滿鮮甜，烤的、炸的各有魅力。不吃生食也能嚐到三陸海岸的美味。</p></section>
-<svg class="sketch" style="left:642px;top:688px;width:84px;height:70px;transform:rotate(10deg);color:var(--theme)" aria-hidden="true"><use href="#shell"/></svg>
+<svg class="sketch accent-shell" style="left:642px;top:688px;width:84px;height:70px;transform:rotate(10deg)" aria-hidden="true"><use href="#shell"/></svg>
 <figure class="photo food1"><a href="https://www.hotpepper.jp/strJ001169785/food/" target="_blank" rel="noopener"><img src="https://imgfp.hotp.jp/IMGH/88/29/P045188829/P045188829_480.jpg" alt="帶殼烤牡蠣"></a><figcaption>帶殼烤牡蠣｜原汁海味</figcaption></figure>
 <figure class="photo food2 taped"><a href="https://kakinoya.net/frytei/" target="_blank" rel="noopener"><img src="https://kakinoya.net/frytei/wp-content/uploads/2025/09/kakiya_furaitei_fried_jumbooyster01.jpg" alt="松島爆彈炸牡蠣"></a><figcaption>爆彈炸牡蠣｜酥脆多汁</figcaption></figure>
 <figure class="photo food3"><a href="https://matsushima-bussankan.co.jp/restaurant.html" target="_blank" rel="noopener"><img src="https://matsushima-bussankan.movabletype.io/.assets/thumbnail/%E6%B5%B7%E9%AE%AE%E4%B8%BC-640wri.jpg" alt="三陸海鮮丼"></a><figcaption>三陸海鮮丼｜繽紛鮮魚</figcaption></figure>
@@ -73,7 +94,7 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}.mast{position:absol
 <figure class="photo sea-photo taped"><a href="https://www.matsushima.or.jp/course/" target="_blank" rel="noopener"><img src="https://www.matsushima.or.jp/_img/course/island/kane.jpg" alt="松島灣鐘島，奇岩拱門與松樹"></a><figcaption>松島灣・鐘島　｜　遊船公司實景</figcaption></figure>
 <div class="labelpaper sea-tag">03 / 松島灣遊船</div><div class="scenic"><b>日本三景</b> MATSUSHIMA</div>
 <section class="section story"><h2>從海上，<span class="brush">看見不一樣的松島</span></h2><p class="body">船程約50分鐘，穿梭在大小不一的島嶼間。鐘島有四個海蝕洞，據說海浪灌入時像敲響鐘聲。看看沿途哪一座小島最像你想像中的形狀。</p></section>
-<svg class="sketch" style="left:567px;top:503px;width:172px;height:92px;transform:rotate(-5deg)" aria-hidden="true"><use href="#boat"/></svg><svg class="sketch" style="left:596px;top:580px;width:132px;height:35px" aria-hidden="true"><use href="#wave"/></svg>
+<svg class="sketch accent-sea" style="left:567px;top:503px;width:172px;height:92px;transform:rotate(-5deg)" aria-hidden="true"><use href="#boat"/></svg><svg class="sketch accent-sea" style="left:596px;top:580px;width:132px;height:35px" aria-hidden="true"><use href="#wave"/></svg>
 <div class="theme-wash" aria-hidden="true"></div><div class="theme-wash dinnerwash" aria-hidden="true"></div><section class="section snackheading"><span class="pill">04 / 小散步</span><h2>把海岸的美味帶回家</h2><span class="optional">有空才逛！</span></section>
 <figure class="photo snack1"><a href="https://www.matsukama.jp/ct_shop/souhonten.html" target="_blank" rel="noopener"><img src="https://www.matsukama.jp/wp/wp-content/uploads/2025/08/20250814_img.png" alt="松島蒲鉾本舗，手烤笹魚板體驗"></a><figcaption>松島蒲鉾本舗・笹魚板</figcaption></figure>
 <div class="snack-msg1">← 親手烤魚板<br>香香熱熱的!</div>
